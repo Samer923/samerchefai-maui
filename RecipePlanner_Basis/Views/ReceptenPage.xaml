@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RecipePlanner_Basis.Views.ReceptenPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RecipePlanner_Basis.ViewModels"
+    xmlns:models="clr-namespace:RecipePlanner_Basis.Models"
+    xmlns:strings="clr-namespace:RecipePlanner_Basis.Resources.Strings"
+    x:DataType="vm:ReceptenViewModel"
+    Title="{x:Static strings:AppResources.ReceptenTitel}">
+
+    <Grid>
+        <Grid RowDefinitions="Auto,Auto,*">
+
+            <SearchBar
+                Grid.Row="0"
+                Placeholder="{x:Static strings:AppResources.ZoekPlaceholder}"
+                Text="{Binding Zoekterm}"
+                Margin="12,8,12,0"
+                BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}" />
+
+            <ScrollView Grid.Row="1" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="8,6,8,0">
+                <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Categorieën}" Spacing="6">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Border StrokeShape="RoundRectangle 20" Stroke="{StaticResource Primary}"
+                                    StrokeThickness="1" Padding="12,5"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource Gray600}}">
+                                <Label Text="{Binding .}" FontSize="12" TextColor="{StaticResource Primary}" />
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <RefreshView Grid.Row="2" Command="{Binding LaadReceptenCommand}" IsRefreshing="{Binding IsBusy}">
+                <CollectionView ItemsSource="{Binding Recepten}" SelectionMode="None" Margin="12,8,12,80">
+
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="12" Margin="0,60,0,0">
+                            <Label Text="🍴" FontSize="60" HorizontalOptions="Center" />
+                            <Label Text="{x:Static strings:AppResources.GeenRecepten}"
+                                   FontSize="18" HorizontalOptions="Center" TextColor="{StaticResource Gray400}" />
+                            <Label Text="{x:Static strings:AppResources.GeenReceptenSub}"
+                                   FontSize="14" HorizontalOptions="Center" TextColor="{StaticResource Gray400}" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Recept">
+                            <Border Margin="0,6" Padding="16" StrokeShape="RoundRectangle 12"
+                                    Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                                    BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray950}}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ReceptenViewModel}}, Path=NaarDetailCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+
+                                    <!-- Naam -->
+                                    <Label Grid.Row="0" Grid.Column="0" Text="{Binding Naam}"
+                                           FontSize="17" FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+
+                                    <!-- Categorie badge + verwijder knop samen in kolom 1 -->
+                                    <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                                        <Border StrokeShape="RoundRectangle 10"
+                                                Padding="8,3" BackgroundColor="{StaticResource Secondary}">
+                                            <Label Text="{Binding CategorieLabel}" FontSize="11" TextColor="{StaticResource Tertiary}" />
+                                        </Border>
+                                        <!-- Rode ✕ knop -->
+                                        <Button Text="✕"
+                                                FontSize="13"
+                                                WidthRequest="32"
+                                                HeightRequest="32"
+                                                CornerRadius="16"
+                                                Padding="0"
+                                                BackgroundColor="#E53935"
+                                                TextColor="White"
+                                                VerticalOptions="Center"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ReceptenViewModel}}, Path=VerwijderReceptCommand}"
+                                                CommandParameter="{Binding .}" />
+                                    </HorizontalStackLayout>
+
+                                    <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Beschrijving}"
+                                           FontSize="13" TextColor="{StaticResource Gray500}"
+                                           MaxLines="2" LineBreakMode="TailTruncation" Margin="0,4,0,0" />
+
+                                    <HorizontalStackLayout Grid.Row="2" Grid.ColumnSpan="2" Spacing="16" Margin="0,8,0,0">
+                                        <HorizontalStackLayout Spacing="4">
+                                            <Label Text="⏱" FontSize="13" VerticalOptions="Center" />
+                                            <Label Text="{Binding BereidingstijdLabel}" FontSize="13"
+                                                   TextColor="{StaticResource Gray500}" VerticalOptions="Center" />
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Spacing="4">
+                                            <Label Text="👥" FontSize="13" VerticalOptions="Center" />
+                                            <Label Text="{Binding AantalPersonen, StringFormat='{0}'}"
+                                                   FontSize="13" TextColor="{StaticResource Gray500}" VerticalOptions="Center" />
+                                        </HorizontalStackLayout>
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+        </Grid>
+
+        <!-- Zwevende knoppen rechts onderaan -->
+        <HorizontalStackLayout
+            HorizontalOptions="End"
+            VerticalOptions="End"
+            Margin="0,0,20,28"
+            Spacing="12">
+
+            <Button Text="👨‍🍳"
+                    Command="{Binding NaarAiChefCommand}"
+                    BackgroundColor="#F3EDF7"
+                    TextColor="{StaticResource Primary}"
+                    FontSize="22"
+                    CornerRadius="30"
+                    WidthRequest="60"
+                    HeightRequest="60"
+                    Padding="0"
+                    Shadow="{Shadow Brush={StaticResource PrimaryBrush}, Offset='2,4', Radius=8, Opacity=0.3}" />
+
+            <Button Text="+"
+                    Command="{Binding NieuwReceptCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    CornerRadius="30"
+                    WidthRequest="60"
+                    HeightRequest="60"
+                    Shadow="{Shadow Brush={StaticResource PrimaryBrush}, Offset='2,4', Radius=8, Opacity=0.4}" />
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

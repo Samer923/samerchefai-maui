@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RecipePlanner_Basis.Views.ReceptToevoegenPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RecipePlanner_Basis.ViewModels"
+    xmlns:models="clr-namespace:RecipePlanner_Basis.Models"
+    xmlns:strings="clr-namespace:RecipePlanner_Basis.Resources.Strings"
+    x:DataType="vm:ReceptToevoegenViewModel"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="6">
+
+            <!-- ── Naam ── -->
+            <Label Text="Naam recept *" FontAttributes="Bold" FontSize="14" Margin="0,10,0,2"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+            <Entry Text="{Binding Naam}"
+                   Placeholder="bijv. Spaghetti bolognese"
+                   PlaceholderColor="{StaticResource Gray400}"
+                   BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                   HeightRequest="48" />
+
+            <!-- ── Categorie ── -->
+            <Label Text="Categorie" FontAttributes="Bold" FontSize="14" Margin="0,10,0,2"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+            <Picker ItemsSource="{Binding Categorieën}"
+                    SelectedItem="{Binding Categorie}"
+                    Title="Kies een categorie..."
+                    TitleColor="{StaticResource Gray400}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                    HeightRequest="48" />
+
+            <!-- ── Beschrijving ── -->
+            <Label Text="Korte beschrijving" FontAttributes="Bold" FontSize="14" Margin="0,10,0,2"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+            <Editor Text="{Binding Beschrijving}"
+                    Placeholder="Geef een korte omschrijving van het recept..."
+                    PlaceholderColor="{StaticResource Gray400}"
+                    AutoSize="TextChanges" MinimumHeightRequest="80"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}" />
+
+            <!-- ── Tijd + Personen ── -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,10,0,0">
+                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                    <Label Text="⏱ Bereidingstijd (min)" FontAttributes="Bold" FontSize="14"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+                    <Entry Text="{Binding BereidingstijdMinuten}" Keyboard="Numeric"
+                           Placeholder="bijv. 30"
+                           PlaceholderColor="{StaticResource Gray400}"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                           HeightRequest="48" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="👥 Aantal personen" FontAttributes="Bold" FontSize="14"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+                    <Entry Text="{Binding AantalPersonen}" Keyboard="Numeric"
+                           Placeholder="bijv. 4"
+                           PlaceholderColor="{StaticResource Gray400}"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                           HeightRequest="48" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- ── Ingrediënten lijst ── -->
+            <Label Text="🧂 Ingrediënten" FontAttributes="Bold" FontSize="14" Margin="0,16,0,4"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ingrediënten}" Spacing="6">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Ingrediënt">
+                        <Border StrokeShape="RoundRectangle 8" Padding="10,8"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="{Binding .}" FontSize="14" VerticalOptions="Center"
+                                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+                                <Button Grid.Column="1" Text="✕"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ReceptToevoegenViewModel}}, Path=VerwijderIngredientCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="Transparent" TextColor="#E53935"
+                                        FontSize="16" Padding="8,0" HeightRequest="36" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- ── Ingredient toevoegen ── -->
+            <Border StrokeShape="RoundRectangle 12" Padding="12" Margin="0,4,0,0"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray950}}"
+                    Stroke="{StaticResource Gray200}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="➕ Ingredient toevoegen"
+                           FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                    <Grid ColumnDefinitions="*,80,80" ColumnSpacing="8">
+                        <Entry Grid.Column="0" Text="{Binding NieuwIngNaam}"
+                               Placeholder="Naam (bijv. Melk)"
+                               PlaceholderColor="{StaticResource Gray400}"
+                               HeightRequest="42"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}" />
+                        <Entry Grid.Column="1" Text="{Binding NieuwIngHoeveelheid}"
+                               Placeholder="500"
+                               PlaceholderColor="{StaticResource Gray400}"
+                               Keyboard="Numeric" HeightRequest="42"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}" />
+                        <Entry Grid.Column="2" Text="{Binding NieuwIngEenheid}"
+                               Placeholder="ml / g"
+                               PlaceholderColor="{StaticResource Gray400}"
+                               HeightRequest="42"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}" />
+                    </Grid>
+                    <Button Text="+ Voeg ingredient toe"
+                            Command="{Binding VoegIngredientToeCommand}"
+                            BackgroundColor="{StaticResource Secondary}" TextColor="{StaticResource Tertiary}"
+                            CornerRadius="8" HeightRequest="40" FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ── Bereidingswijze ── -->
+            <Label Text="📋 Bereidingswijze" FontAttributes="Bold" FontSize="14" Margin="0,16,0,2"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+            <Editor Text="{Binding Bereidingswijze}"
+                    Placeholder="Beschrijf stap voor stap hoe het gerecht bereid wordt..."
+                    PlaceholderColor="{StaticResource Gray400}"
+                    AutoSize="TextChanges" MinimumHeightRequest="120"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}" />
+
+            <!-- ── Knoppen ── -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,20,0,40">
+                <Button Grid.Column="0"
+                        Text="Annuleren"
+                        Command="{Binding AnnulerenCommand}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                        TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}"
+                        CornerRadius="12" HeightRequest="52" />
+                <Button Grid.Column="1"
+                        Text="💾 Opslaan"
+                        Command="{Binding OpslaanCommand}"
+                        BackgroundColor="{StaticResource Primary}" TextColor="White"
+                        CornerRadius="12" HeightRequest="52" FontAttributes="Bold" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

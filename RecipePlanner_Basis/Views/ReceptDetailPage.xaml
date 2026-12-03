@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RecipePlanner_Basis.Views.ReceptDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RecipePlanner_Basis.ViewModels"
+    xmlns:models="clr-namespace:RecipePlanner_Basis.Models"
+    xmlns:strings="clr-namespace:RecipePlanner_Basis.Resources.Strings"
+    x:DataType="vm:ReceptDetailViewModel"
+    Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="✏️" Command="{Binding BewerkCommand}" Order="Primary" Priority="0" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" Color="{StaticResource Primary}" />
+
+            <Border StrokeShape="RoundRectangle 16" Padding="20"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource Gray600}}"
+                    IsVisible="{Binding Recept, Converter={StaticResource IsNotNullConverter}}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding Recept.Naam}" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Tertiary}" />
+                    <HorizontalStackLayout Spacing="12">
+                        <Border StrokeShape="RoundRectangle 10" Padding="8,4" BackgroundColor="{StaticResource Primary}">
+                            <Label Text="{Binding Recept.CategorieLabel}" FontSize="12" TextColor="White" />
+                        </Border>
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding Recept.Beschrijving}" FontSize="14" TextColor="{StaticResource Gray500}" />
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource Gray200}" Margin="0,4" />
+                    <HorizontalStackLayout Spacing="24">
+                        <VerticalStackLayout>
+                            <Label Text="{x:Static strings:AppResources.BereidingstijdLabel}"
+                                   FontSize="11" TextColor="{StaticResource Gray400}" />
+                            <Label Text="{Binding Recept.BereidingstijdLabel}" FontSize="15" FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout>
+                            <Label Text="{x:Static strings:AppResources.PersonenLabel}"
+                                   FontSize="11" TextColor="{StaticResource Gray400}" />
+                            <Label Text="{Binding Recept.AantalPersonen}" FontSize="15" FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="8" IsVisible="{Binding Recept, Converter={StaticResource IsNotNullConverter}}">
+                <Label Text="{x:Static strings:AppResources.Ingredienten}"
+                       FontSize="18" FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+                <Border StrokeShape="RoundRectangle 12" Padding="16"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray950}}">
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ingrediënten}" Spacing="6">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Ingrediënt">
+                                <Grid ColumnDefinitions="*,Auto" Padding="0,2">
+                                    <Label Grid.Column="0" Text="{Binding Naam}" FontSize="14"
+                                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+                                    <Label Grid.Column="1" Text="{Binding .}" FontSize="14" TextColor="{StaticResource Gray500}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8" IsVisible="{Binding Recept, Converter={StaticResource IsNotNullConverter}}">
+                <Label Text="{x:Static strings:AppResources.Bereiding}"
+                       FontSize="18" FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+                <Border StrokeShape="RoundRectangle 12" Padding="16"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray950}}">
+                    <Label Text="{Binding Recept.Bereidingswijze}" FontSize="14" LineHeight="1.6"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <Button Text="{x:Static strings:AppResources.ToevoegenKnop}"
+                    Command="{Binding VoegToeAanBoodschappenlijstCommand}"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White"
+                    CornerRadius="12" HeightRequest="52" FontSize="15" Margin="0,8,0,32"
+                    IsVisible="{Binding Recept, Converter={StaticResource IsNotNullConverter}}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,263 @@
+{
+  "name": "AI Chef Samer",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chef-samer",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "52c5c965-f9fb-456d-9afb-9f79389a2f1c",
+      "name": "Webhook Ontvanger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst message = (body.message || '').trim();\nconst sessionId = body.sessionId || 'default';\n\nif (!message) throw new Error('Geen bericht ontvangen.');\n\nreturn [{ json: { message, sessionId } }];"
+      },
+      "id": "5074394d-f8c9-4342-a3c0-a34469564abf",
+      "name": "Verwerk Invoer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const sessionId = $input.first().json.sessionId;\nconst message = $input.first().json.message;\n\nlet geheugen = {};\ntry {\n  const raw = $getWorkflowStaticData('global');\n  geheugen = raw.geheugen || {};\n} catch(e) {\n  geheugen = {};\n}\n\nconst geschiedenis = geheugen[sessionId] || [];\ngeschiedenis.push({ role: 'user', content: message });\n\nif (geschiedenis.length > 20) {\n  geschiedenis.splice(0, geschiedenis.length - 20);\n}\n\nreturn [{ json: { message, sessionId, geschiedenis } }];"
+      },
+      "id": "e863a347-4e1a-48de-8cd7-30e7b5824427",
+      "name": "Laad Geheugen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const { message, sessionId, geschiedenis } = $input.first().json;\n\nconst messages = geschiedenis.map(b => ({\n  role: b.role,\n  content: b.content\n}));\n\nconst apiBody = {\n  model: 'claude-haiku-4-5-20251001',\n  max_tokens: 1024,\n  system: 'Je bent Samer Chef AI, een vriendelijke kookassistent. Gebruik NOOIT # of ## of ** of * tekens. Schrijf gewone tekst met nummers en emojis. Antwoord ALTIJD in dezelfde taal als de gebruiker.',\n  messages: messages\n};\n\nreturn [{ json: { message, sessionId, geschiedenis, apiBody } }];"
+      },
+      "id": "0d862012-9300-475f-90e0-0fe1e801b4ac",
+      "name": "Bouw Berichten",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "JOUW_ANTHROPIC_API_KEY"
+            },
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify($json.apiBody) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "f11022a8-6e7c-4c7d-a150-10a6b5be3584",
+      "name": "Claude AI Chef",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const response = $input.first().json;\nconst { sessionId, geschiedenis } = $('Bouw Berichten').first().json;\n\nlet antwoord = 'Sorry, probeer het opnieuw.';\nif (response.content && response.content[0] && response.content[0].text) {\n  antwoord = response.content[0].text;\n}\n\ngeschiedenis.push({ role: 'assistant', content: antwoord });\n\nif (geschiedenis.length > 20) {\n  geschiedenis.splice(0, geschiedenis.length - 20);\n}\n\ntry {\n  const raw = $getWorkflowStaticData('global');\n  if (!raw.geheugen) raw.geheugen = {};\n  raw.geheugen[sessionId] = geschiedenis;\n} catch(e) {\n  console.log('Geheugen opslaan mislukt:', e.message);\n}\n\nreturn [{\n  json: {\n    output: antwoord,\n    sessionId: sessionId,\n    status: 'success'\n  }\n}];"
+      },
+      "id": "669019fc-954c-4241-9f0f-cdf0e20baa41",
+      "name": "Sla Geheugen Op",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1104,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "38a817be-7485-4d21-9bf5-93d9167c9e08",
+      "name": "Stuur Antwoord Terug",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1328,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const fout = $input.first().json.message || JSON.stringify($input.first().json);\nreturn [{\n  json: {\n    output: 'Oeps! Er ging iets mis. Probeer het opnieuw.',\n    error: String(fout),\n    status: 'error'\n  }\n}];"
+      },
+      "id": "00c142ab-5ba1-49b2-a5cb-b83febf35b3b",
+      "name": "Foutafhandeling",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1104,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "b65eb381-becf-4824-ba36-4f38c069b8df",
+      "name": "Stuur Fout Terug",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1328,
+        208
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook Ontvanger": {
+      "main": [
+        [
+          {
+            "node": "Verwerk Invoer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verwerk Invoer": {
+      "main": [
+        [
+          {
+            "node": "Laad Geheugen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Laad Geheugen": {
+      "main": [
+        [
+          {
+            "node": "Bouw Berichten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bouw Berichten": {
+      "main": [
+        [
+          {
+            "node": "Claude AI Chef",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude AI Chef": {
+      "main": [
+        [
+          {
+            "node": "Sla Geheugen Op",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sla Geheugen Op": {
+      "main": [
+        [
+          {
+            "node": "Stuur Antwoord Terug",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Foutafhandeling": {
+      "main": [
+        [
+          {
+            "node": "Stuur Fout Terug",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "tags": []
+}

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RecipePlanner_Basis.Views.BoodschappenlijstPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RecipePlanner_Basis.ViewModels"
+    xmlns:strings="clr-namespace:RecipePlanner_Basis.Resources.Strings"
+    x:DataType="vm:BoodschappenlijstViewModel"
+    Title="{x:Static strings:AppResources.TabBoodschappen}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Recepten-banner bovenaan -->
+        <Border Grid.Row="0"
+                IsVisible="{Binding GeselecteerdeRecepten.Count, Converter={StaticResource IsNotZeroConverter}}"
+                Margin="12,8,12,0" Padding="12" StrokeShape="RoundRectangle 12"
+                BackgroundColor="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource Gray600}}">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{x:Static strings:AppResources.OpBasisVan}"
+                       FontSize="13" TextColor="{StaticResource Gray500}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding GeselecteerdeRecepten}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Label Text="{Binding ., StringFormat='• {0}'}" FontSize="14" TextColor="{StaticResource Tertiary}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Lijst + floating knoppen -->
+        <Grid Grid.Row="1">
+
+            <CollectionView ItemsSource="{Binding Items}" SelectionMode="None" Margin="12,8,12,80">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="12" Margin="0,60,0,0">
+                        <Label Text="🛒" FontSize="60" HorizontalOptions="Center" />
+                        <Label Text="{x:Static strings:AppResources.BoodschappenLeeg}"
+                               FontSize="18" HorizontalOptions="Center" TextColor="{StaticResource Gray400}" />
+                        <Label Text="{x:Static strings:AppResources.VoegViaDetail}"
+                               FontSize="14" HorizontalOptions="Center" TextColor="{StaticResource Gray400}" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:BoodschapItem">
+                        <Border Margin="0,4" Padding="14,10" StrokeShape="RoundRectangle 10"
+                                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                                BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray950}}">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+
+                                <!-- Checkbox: tik = afvinken -->
+                                <CheckBox Grid.Column="0"
+                                          IsChecked="{Binding IsAfgevinkt}"
+                                          VerticalOptions="Center"
+                                          Color="{StaticResource Primary}">
+                                    <CheckBox.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BoodschappenlijstViewModel}}, Path=ToggleAfgevinktCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </CheckBox.GestureRecognizers>
+                                </CheckBox>
+
+                                <!-- Naam + recept label -->
+                                <VerticalStackLayout Grid.Column="1" Margin="8,0" VerticalOptions="Center">
+                                    <VerticalStackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BoodschappenlijstViewModel}}, Path=ToggleAfgevinktCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </VerticalStackLayout.GestureRecognizers>
+                                    <Label Text="{Binding Naam}" FontSize="15"
+                                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}"
+                                           TextDecorations="{Binding IsAfgevinkt, Converter={StaticResource BoolToStrikethroughConverter}}"
+                                           Opacity="{Binding IsAfgevinkt, Converter={StaticResource BoolToOpacityConverter}}" />
+                                    <Label Text="{Binding Recepten}" FontSize="11" TextColor="{StaticResource Gray400}" />
+                                </VerticalStackLayout>
+
+                                <!-- Hoeveelheid -->
+                                <Label Grid.Column="2" Text="{Binding Hoeveelheid}" FontSize="13"
+                                       TextColor="{StaticResource Gray500}" VerticalOptions="Center"
+                                       Margin="8,0" />
+
+                                <!-- Verwijder-knop: altijd zichtbaar als klein rood kruisje -->
+                                <Button Grid.Column="3"
+                                        Text="✕"
+                                        FontSize="13"
+                                        WidthRequest="32"
+                                        HeightRequest="32"
+                                        CornerRadius="16"
+                                        Padding="0"
+                                        BackgroundColor="#E53935"
+                                        TextColor="White"
+                                        VerticalOptions="Center"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BoodschappenlijstViewModel}}, Path=VerwijderItemCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Floating knoppen rechtsonder -->
+            <HorizontalStackLayout
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="0,0,20,24"
+                Spacing="12">
+
+                <!-- Rode knop: alles wissen -->
+                <Button Text="🗑️"
+                        Command="{Binding WisLijstCommand}"
+                        WidthRequest="56"
+                        HeightRequest="56"
+                        CornerRadius="28"
+                        FontSize="22"
+                        BackgroundColor="#E53935"
+                        TextColor="White" />
+
+                <!-- Groene knop: handmatig toevoegen -->
+                <Button Text="+"
+                        Command="{Binding VoegHandmatigToeCommand}"
+                        WidthRequest="56"
+                        HeightRequest="56"
+                        CornerRadius="28"
+                        FontSize="28"
+                        FontAttributes="Bold"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White" />
+            </HorizontalStackLayout>
+
+        </Grid>
+    </Grid>
+</ContentPage>

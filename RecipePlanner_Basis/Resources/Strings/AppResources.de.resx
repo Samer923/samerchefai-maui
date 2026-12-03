@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="AppNaam" xml:space="preserve"><value>Samer Koch KI</value></data>
+  <data name="InstellingenTitel" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="Opslaan" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Annuleren" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Fout" xml:space="preserve"><value>Fehler</value></data>
+
+  <data name="TabChatbot" xml:space="preserve"><value>KI-Koch</value></data>
+  <data name="TabRecepten" xml:space="preserve"><value>Rezepte</value></data>
+  <data name="TabInstellingen" xml:space="preserve"><value>Einstellungen</value></data>
+
+  <data name="ChatbotTitel" xml:space="preserve"><value>Samer Chef KI</value></data>
+  <data name="Welkomstbericht" xml:space="preserve"><value>Hallo! Ich bin Samer Chef AI Assistant 👨‍🍳
+
+Fragen Sie mich nach einem Rezept und ich gebe Ihnen Zutaten, Schritte, Zubereitungszeit und Tipps. Sie können auch die Anzahl der Personen angeben!
+
+N8N einrichten über ⚙️ Einstellungen.</value></data>
+  <data name="InvoerPlaceholder" xml:space="preserve"><value>Fragen Sie nach einem Rezept...</value></data>
+  <data name="BezigDenken" xml:space="preserve"><value>Samer Chef KI denkt nach... ✨</value></data>
+  <data name="GeenReceptGevonden" xml:space="preserve"><value>Kein Rezept gefunden. Versuchen Sie eine andere Frage.</value></data>
+  <data name="TimeoutMelding" xml:space="preserve"><value>Keine Antwort von der KI. Überprüfen Sie die N8N-Einstellungen.</value></data>
+  <data name="DemoModusMelding" xml:space="preserve"><value>Demo-Modus – N8N-URL in ⚙️ Einstellungen für echte KI-Rezepte setzen.</value></data>
+  <data name="FoutPrefix" xml:space="preserve"><value>Fehler</value></data>
+
+  <data name="Ingredienten" xml:space="preserve"><value>🛒 ZUTATEN</value></data>
+  <data name="Bereiding" xml:space="preserve"><value>👨‍🍳 ZUBEREITUNG</value></data>
+  <data name="ToevoegenKnop" xml:space="preserve"><value>＋ Zu Rezepten hinzufügen</value></data>
+  <data name="Toegevoegd" xml:space="preserve"><value>✅ Hinzugefügt!</value></data>
+  <data name="ToegevoegdBericht" xml:space="preserve"><value>{0} wurde in Ihren Rezepten gespeichert.</value></data>
+  <data name="HierIsRecept" xml:space="preserve"><value>Hier ist das Rezept für {0} 🍽️</value></data>
+
+  <data name="Suggestie1" xml:space="preserve"><value>🍝|Carbonara|pasta carbonara</value></data>
+  <data name="Suggestie2" xml:space="preserve"><value>🍛|Curry|vegetarisches curry</value></data>
+  <data name="Suggestie3" xml:space="preserve"><value>🍲|Suppe|tomatensuppe</value></data>
+  <data name="Suggestie4" xml:space="preserve"><value>🎂|Schokokuchen|schokoladenkuchen</value></data>
+  <data name="Suggestie5" xml:space="preserve"><value>🥗|Salat|griechischer salat</value></data>
+
+  <data name="N8nUrlLabel" xml:space="preserve"><value>Webhook-URL</value></data>
+  <data name="OpslaanTesten" xml:space="preserve"><value>Speichern &amp; Testen</value></data>
+  <data name="Verbonden" xml:space="preserve"><value>✅ Verbunden</value></data>
+  <data name="NietVerbonden" xml:space="preserve"><value>❌ Nicht verbunden</value></data>
+  <data name="VerbondenBericht" xml:space="preserve"><value>Samer Chef KI ist erreichbar!</value></data>
+  <data name="NietVerbondenBericht" xml:space="preserve"><value>Keine Verbindung. URL überprüfen.</value></data>
+  <data name="TaalKiezen" xml:space="preserve"><value>Sprache wählen</value></data>
+  <data name="N8nInfoInput" xml:space="preserve"><value>Eingabe: {{ "message": "rezept", "lang": "de", "sessionId": "abc" }}</value></data>
+  <data name="N8nInfoOutput" xml:space="preserve"><value>Ausgabe: {{ "type": "rezept", "name": "...", "ingredients": [...], "steps": [...] }}</value></data>
+
+  <data name="ReceptenTitel" xml:space="preserve"><value>Meine Rezepte</value></data>
+  <data name="ZoekPlaceholder" xml:space="preserve"><value>Suchen...</value></data>
+  <data name="GeenRecepten" xml:space="preserve"><value>Noch keine Rezepte</value></data>
+  <data name="GeenReceptenSub" xml:space="preserve"><value>KI-Koch verwenden um Rezepte zu entdecken</value></data>
+
+  <data name="DemoBeschrijving" xml:space="preserve"><value>Leckeres Rezept für {0}.</value></data>
+  <data name="DemoMoeilijkheid" xml:space="preserve"><value>Einfach</value></data>
+  <data name="DemoIngr1" xml:space="preserve"><value>300g Hauptzutat</value></data>
+  <data name="DemoIngr2" xml:space="preserve"><value>2 EL Olivenöl</value></data>
+  <data name="DemoIngr3" xml:space="preserve"><value>3 Knoblauchzehen</value></data>
+  <data name="DemoIngr4" xml:space="preserve"><value>Salz und Pfeffer nach Geschmack</value></data>
+  <data name="DemoIngr5" xml:space="preserve"><value>Frische Kräuter</value></data>
+  <data name="DemoStap1" xml:space="preserve"><value>Olivenöl in einer Pfanne bei mittlerer Hitze erhitzen.</value></data>
+  <data name="DemoStap2" xml:space="preserve"><value>Knoblauch hinzufügen und 1 Minute anbraten.</value></data>
+  <data name="DemoStap3" xml:space="preserve"><value>Hauptzutat hinzufügen und 15 Minuten garen.</value></data>
+  <data name="DemoStap4" xml:space="preserve"><value>Mit Salz und Pfeffer abschmecken.</value></data>
+  <data name="DemoStap5" xml:space="preserve"><value>Mit frischen Kräutern garnieren und sofort servieren.</value></data>
+  <data name="NaamRecept" xml:space="preserve"><value>Rezeptname *</value></data>
+  <data name="NaamPlaceholder" xml:space="preserve"><value>z.B. Spaghetti bolognese</value></data>
+  <data name="Categorie" xml:space="preserve"><value>Kategorie</value></data>
+  <data name="KorteBeschrijving" xml:space="preserve"><value>Kurze Beschreibung</value></data>
+  <data name="BeschrijvingPlaceholder" xml:space="preserve"><value>Geben Sie eine kurze Beschreibung des Rezepts...</value></data>
+  <data name="BereidingstijdMin" xml:space="preserve"><value>⏱ Zubereitungszeit (Min)</value></data>
+  <data name="AantalPersonen" xml:space="preserve"><value>👥 Anzahl Portionen</value></data>
+  <data name="VoegIngredientToe" xml:space="preserve"><value>➕ Zutat hinzufügen</value></data>
+  <data name="IngNaam" xml:space="preserve"><value>Name (z.B. Milch)</value></data>
+  <data name="IngHoeveelheid" xml:space="preserve"><value>500</value></data>
+  <data name="IngEenheid" xml:space="preserve"><value>ml / g</value></data>
+  <data name="VoegToeKnop" xml:space="preserve"><value>+ Hinzufügen</value></data>
+  <data name="BereidingswijzePlaceholder" xml:space="preserve"><value>Beschreiben Sie Schritt für Schritt die Zubereitung...</value></data>
+  <data name="TabBoodschappen" xml:space="preserve"><value>Einkauf</value></data>
+  <data name="WisLijst" xml:space="preserve"><value>Liste leeren</value></data>
+  <data name="BoodschappenLeeg" xml:space="preserve"><value>Ihre Einkaufsliste ist leer</value></data>
+  <data name="VoegViaDetail" xml:space="preserve"><value>Rezepte über die Detailseite hinzufügen</value></data>
+  <data name="OpBasisVan" xml:space="preserve"><value>Basierend auf:</value></data>
+  <data name="BereidingstijdLabel" xml:space="preserve"><value>Kochzeit</value></data>
+  <data name="PersonenLabel" xml:space="preserve"><value>Portionen</value></data>
+  <data name="LijstWissenTitel" xml:space="preserve"><value>Liste leeren</value></data>
+  <data name="LijstWissenVraag" xml:space="preserve"><value>Möchten Sie die gesamte Einkaufsliste wirklich leeren?</value></data>
+  <data name="Wissen" xml:space="preserve"><value>Leeren</value></data>
+  <data name="BoodschapToevoegenTitel" xml:space="preserve"><value>Artikel hinzufügen</value></data>
+  <data name="BoodschapNaamVraag" xml:space="preserve"><value>Name des Produkts:</value></data>
+  <data name="Volgende" xml:space="preserve"><value>Weiter</value></data>
+  <data name="BoodschapHoeveelheidVraag" xml:space="preserve"><value>Menge (optional):</value></data>
+  <data name="Toevoegen" xml:space="preserve"><value>Hinzufügen</value></data>
+  <data name="Overslaan" xml:space="preserve"><value>Überspringen</value></data>
+  <data name="BoodschapNaamPlaceholder" xml:space="preserve"><value>z.B. Milch</value></data>
+  <data name="BoodschapHoeveelheidPlaceholder" xml:space="preserve"><value>z.B. 1 Liter</value></data>
+  <data name="AlToegevoegtTitel" xml:space="preserve"><value>Bereits hinzugefügt</value></data>
+  <data name="AlToegevoegtBericht" xml:space="preserve"><value>{0} ist bereits auf Ihrer Einkaufsliste.</value></data>
+  <data name="ToegevoegtTitel" xml:space="preserve"><value>Hinzugefügt ✓</value></data>
+  <data name="ToegevoegtBericht" xml:space="preserve"><value>Zutaten von &apos;{0}&apos; wurden Ihrer Einkaufsliste hinzugefügt.</value></data>
+  <data name="ReceptVerwijderenTitel" xml:space="preserve"><value>Rezept löschen</value></data>
+  <data name="ReceptVerwijderenVraag" xml:space="preserve"><value>Möchten Sie &apos;{0}&apos; wirklich löschen?</value></data>
+  <data name="Verwijderen" xml:space="preserve"><value>Löschen</value></data>
+  <data name="NaamVerplichtTitel" xml:space="preserve"><value>Fehler</value></data>
+  <data name="NaamVerplichtBericht" xml:space="preserve"><value>Bitte geben Sie dem Rezept einen Namen.</value></data>
+  <data name="HandmatigToegevoegd" xml:space="preserve"><value>Manuell hinzugefügt</value></data>
+  <data name="NieuwRecept" xml:space="preserve"><value>Neues Rezept</value></data>
+  <data name="ReceptBewerken" xml:space="preserve"><value>Rezept bearbeiten</value></data>
+  <data name="MijnRecepten" xml:space="preserve"><value>Meine Rezepte</value></data>
+  <data name="AiChefTitel" xml:space="preserve"><value>Samer Chef AI</value></data>
+  <data name="AiChefNietBereikbaar" xml:space="preserve"><value>Samer Chef AI ist nicht erreichbar</value></data>
+  <data name="AiChefGewist" xml:space="preserve"><value>🗑️ Gespräch gelöscht. Stellen Sie mir eine neue Frage!</value></data>
+</root>

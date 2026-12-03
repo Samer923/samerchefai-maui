@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RecipePlanner_Basis.Views.AiChefPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RecipePlanner_Basis.ViewModels"
+    xmlns:models="clr-namespace:RecipePlanner_Basis.Models"
+    xmlns:strings="clr-namespace:RecipePlanner_Basis.Resources.Strings"
+    x:DataType="vm:AiChefViewModel"
+    Title="{x:Static strings:AppResources.AiChefTitel}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            Text="{x:Static strings:AppResources.AiChefWisGesprek}"
+            Command="{Binding WisGesprekCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <CollectionView
+            Grid.Row="0"
+            ItemsSource="{Binding Berichten}"
+            x:Name="BerichtenLijst"
+            Margin="8,8,8,0"
+            VerticalOptions="Fill">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ChatBericht">
+                    <Grid Padding="0,4">
+                        <Border
+                            Padding="12,8"
+                            StrokeShape="RoundRectangle 14"
+                            Stroke="Transparent"
+                            BackgroundColor="{Binding AchtergrondKleur}"
+                            MaximumWidthRequest="300"
+                            HorizontalOptions="{Binding Uitlijning}">
+                            <VerticalStackLayout Spacing="4">
+                                <Label
+                                    Text="{Binding Tekst}"
+                                    TextColor="{Binding TekstKleur}"
+                                    FontSize="15"
+                                    LineBreakMode="WordWrap" />
+                                <Label
+                                    Text="{Binding TijdstipLabel}"
+                                    FontSize="10"
+                                    TextColor="{Binding TekstKleur}"
+                                    Opacity="0.6"
+                                    HorizontalOptions="{Binding Uitlijning}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.Footer>
+                <Border
+                    IsVisible="{Binding Source={RelativeSource AncestorType={x:Type vm:AiChefViewModel}}, Path=IsAanHetTypen}"
+                    Padding="12,8"
+                    Margin="0,4"
+                    StrokeShape="RoundRectangle 14"
+                    Stroke="Transparent"
+                    BackgroundColor="#F3EDF7"
+                    HorizontalOptions="Start"
+                    MaximumWidthRequest="240">
+                    <Label
+                        Text="{x:Static strings:AppResources.BezigDenken}"
+                        TextColor="{StaticResource Primary}"
+                        FontSize="13" />
+                </Border>
+            </CollectionView.Footer>
+        </CollectionView>
+
+        <Border
+            Grid.Row="1"
+            Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+            StrokeShape="RoundRectangle 0"
+            BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray950}}"
+            Padding="8,6">
+            <VerticalStackLayout Spacing="6">
+
+        
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Border
+                        Grid.Column="0"
+                        StrokeShape="RoundRectangle 22"
+                        Stroke="{StaticResource Primary}"
+                        StrokeThickness="1.5"
+                        Padding="4,0">
+                        <Entry
+                            Placeholder="{x:Static strings:AppResources.AiChefInvoer}"
+                            Text="{Binding InvoerTekst}"
+                            ReturnCommand="{Binding StuurBerichtCommand}"
+                            ReturnType="Send"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
+                            FontSize="15"
+                            Margin="8,0" />
+                    </Border>
+
+                    <Button
+                        Grid.Column="1"
+                        Text="➤"
+                        Command="{Binding StuurBerichtCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        FontSize="18"
+                        CornerRadius="22"
+                        WidthRequest="44"
+                        HeightRequest="44"
+                        Padding="0" />
+                </Grid>
+
+            </VerticalStackLayout>
+        </Border>
+
+    </Grid>
+</ContentPage>

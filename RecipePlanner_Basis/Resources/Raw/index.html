@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Recepten Planner</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #512bd4;
+        }
+
+        .recipe-card {
+            background: white;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>Mijn Recepten</h1>
+    <div id="recipe-list">Laden...</div>
+
+    <script>
+        // Deze functie wordt aangeroepen vanuit C# (MainPage.xaml.cs)
+        function renderRecipes(recipes) {
+            const list = document.getElementById('recipe-list');
+            list.innerHTML = '';
+            recipes.forEach(r => {
+                const div = document.createElement('div');
+                div.className = 'recipe-card';
+                div.innerHTML = `<h3>${r.Title}</h3>`;
+                list.appendChild(div);
+            });
+        }
+    </script>
+</body>
+</html>
